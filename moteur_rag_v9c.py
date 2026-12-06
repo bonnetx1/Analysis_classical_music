@@ -291,18 +291,23 @@ class MusicologyRAGAgent:
     def explain(self, m, ollama_model="mistral"):
         docs = []
         if self.index is not None:
-            q = f"{m['source_composer']} {m['source_work']} {m['target_composer']} {m['target_work']} style harmonie orchestration"
+            # Pensez aussi à traduire les mots-clés de recherche vectorielle pour vos documents anglais
+            q = f"{m['source_composer']} {m['source_work']} {m['target_composer']} {m['target_work']} style harmony orchestration"
             qv = self.encoder.encode([q], normalize_embeddings=True).astype(np.float32)
             _, idxs = self.index.search(qv, min(4, len(self.chunks)))
             docs = [self.chunks[i] for i in idxs[0] if i >= 0]
-        ctx = "".join(f"[{d['source']}] {d['text']}" for d in docs) or "Aucune notice disponible."
+            
+        ctx = "\n".join(f"[{d['source']}] {d['text']}" for d in docs) or "No musicological notes available."
+        
         prompt = (
-            f"Tu es un musicologue. Un Transformer audio (MERT) a detecte une similarite ({m['similarity']}) entre :\n"
-            f"- A : {m['source_composer']} - {m['source_work']} ({m['source_track']}, {m['source_start']}s-{m['source_end']}s)\n"
-            f"- B : {m['target_composer']} - {m['target_work']} ({m['target_track']}, {m['target_start']}s-{m['target_end']}s)\n\n"
-            f"Notices :\n{ctx}\n\Explique les parentes (orchestration, harmonie, phrasé ou citation) en citant les sources."
+            f"You are an expert musicologist. An audio Transformer (MERT) detected a musical similarity ({m['similarity']}) between:\n"
+            f"- A: {m['source_composer']} - {m['source_work']} ({m['source_track']}, {m['source_start']}s-{m['source_end']}s)\n"
+            f"- B: {m['target_composer']} - {m['target_work']} ({m['target_track']}, {m['target_start']}s-{m['target_end']}s)\n\n"
+            f"Musicological notes:\n{ctx}\n\n"
+            f"Explain the musical relationships (orchestration, harmony, phrasing, or quotation) in English, citing the provided sources."
         )
+        
         r = requests.post("http://localhost:11434/api/generate", json={"model": ollama_model, "prompt": prompt, "stream": False}, timeout=90)
         r.raise_for_status()
         return r.json().get("response", ""), docs
-#-----------------------------------------------------------
+#--------------------------------------------------------------------
