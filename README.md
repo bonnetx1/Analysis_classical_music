@@ -1,6 +1,6 @@
 # AI Musicology v9c — Comparative Analysis of classical music works with audio Transformers (MERT) & RAG
 
-A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmonies and orchestral structures between music works of the same composer or between different composers.
+A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmoniies and orchestral structures between music works of the same composer or between different composers.
 
 This project has been designed and developped in collaboration between the github user and **Google AI (Gemini)**.
 
@@ -34,9 +34,32 @@ This project has been designed and developped in collaboration between the githu
 * `ffmpeg` installed for the splitting and listening of the short samples 
 * [Ollama](https://ollama.com/) locally installed `mistral`  model (`ollama pull mistral`)
 
-### Dépendances Python
+Load your MP3 files
+
+###  Python libraries
 ```bash
 pip install streamlit pandas numpy scipy librosa soundfile torch transformers faiss-cpu sentence-transformers pypdf networkx requests neo4j
+```
+
+###  MP3 Audio files installation
+```bash
+In the directory ./mp3_dir_v3 copy your MP3 files with the format example:
+Bach
+    Sonate_1
+        file1.mp3
+        file2.mp3
+    Sonate_2
+        file_4.mp3
+        file_5.mp3
+Bach_2
+    Passion_Saint_Jean
+    Passion_Saint_Matthieu
+    
+Beethoven
+    Symphonie_1
+    Symphonie_9
+    
+ ....
 ```
 
 ###  Startup with the command main.sh
@@ -46,6 +69,26 @@ export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false
 streamlit run app_v9.py
+```
+
+### **In the Streamlit GUI:**
+```bash
+In the composer selection:
+-Select your composer: ex. Bach
+-Select an othe composer: ex. Vivaldi
+
+For each composer select in the table, the works you want to analize
+```
+
+### **Outputs**
+```bash
+ After few seconds or minutes for many files, you get
+-The number of matches
+-The list of matches in decreasing order of the score
+
+You will to adjust the size of the columns to see the full line, if you have long names.
+By selecting a line in the match tables, you will select the two coupled works, and you can audio play them with the 2 players below.
+It is as well possible to save all the matches in the directory ./extraits_themes_v9
 ```
 
 ---
