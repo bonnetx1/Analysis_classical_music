@@ -1,6 +1,6 @@
 # AI Musicology v9c — Comparative Analysis of classical music works with audio Transformers (MERT) & RAG
 
-A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmoniies and orchestral structures between music works of the same composer or between different composers.
+A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmonies and orchestral structures between music works of the same composer or between different composers.
 
 This project has been designed and developped in collaboration between the github user and **Google AI (Gemini)**.
 
