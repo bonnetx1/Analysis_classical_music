@@ -1,45 +1,45 @@
-# Musicologie IA v9c — Analyse Comparative par Transformers Audio (MERT) & RAG
+# AI Musicology v9c — Comparative Analysis of classical music works with audio Transformers (MERT) & RAG
 
-**Musicologie IA v9** est une application d'analyse musicologique assistée par intelligence artificielle permettant de détecter des parentés thématiques, stylistiques, harmoniques et orchestrales entre des œuvres musicales.
+A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmoniies and orchestral structures between music works of the same composer or between different composers.
 
-Ce projet a été conçu et développé en collaboration conjointe entre l'auteur du dépôt et **Google AI (Gemini)**.
-
----
-
-## Architecture Technique
-
-1. **Encodage Audio Profond (`m-a-p/MERT-v1-95M` / `330M`)** : Découpage des œuvres en fenêtres glissantes de 12 secondes (pas de 6 secondes) et extraction de représentations latentes via des Transformers acoustiques pré-entraînés.
-2. **Blanchiment SVD Global (Whitening)** : Centrage et blanchiment par décomposition en valeurs singulières (SVD, projection sur 64 composantes principales) calculés sur l'ensemble du corpus SQLite afin de réduire l'anisotropie des embeddings et d'éliminer les faux positifs.
-3. **Score Hybride Harmonique (MERT + Chroma)** : Combinaison pondérée entre la similarité cosinus des vecteurs MERT blanchis et la similarité harmonique globale (profils Chroma moyens), ajustable dynamiquement via un curseur.
-4. **Indexation Rapide (`FAISS`) & Fusion Temporelle** : Recherche des plus proches voisins et fusion des segments contigus ou chevauchants en thèmes continus.
-5. **Agent Musicologue RAG (`SentenceTransformers` + `Ollama`)** : Interrogation de notices musicologiques locales (PDF/TXT) pour générer une analyse contextuelle (harmonie, orchestration, phrasé, citations) via un LLM local (`mistral`).
-6. **Graphe de Connaissances (`NetworkX` / `Neo4j`)** : Exportation des relations entre compositeurs, œuvres et thèmes similaires sous forme de script Cypher ou injection directe dans Neo4j.
+This project has been designed and developped in collaboration between the github user and **Google AI (Gemini)**.
 
 ---
 
-## Structure du Projet
+##  Technical Architecture
 
-* `app_v9c_eng.py` : Interface utilisateur interactive sous Streamlit (filtrage par compositeur, réglage du seuil et du poids hybride, écoute des extraits, exportation groupée, RAG et Neo4j).
-* `moteur_rag_v9c.py` : Moteur d'inférence MERT, blanchiment SVD global, recherche FAISS et agent RAG Ollama.
-* `cache_v8.py` : Gestionnaire de base de données SQLite incrémentale stockant les profils harmoniques et les embeddings MERT.
-* `analyse_mp3_backend_v8.py` : Utilitaires d'extraction audio, découpage d'extraits MP3 (`ffmpeg`) et génération de graphes Neo4j.
-* `export_db.py` : Script utilitaire permettant d'exporter une version anonymisée de la base SQLite pour le partage public.
+1. D**eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
+2. **SVD Global Whitening** : Centering and whitening by decomposition in singular values  (SVD, projection on 64 main items) computed on the full set of the corpus SQLite in order to reduct the anisotrpy of the embeddings and to remove the false positives.
+3. **Score Hybrid Harmonic (MERT + Chroma)** : Weighted combination between the cosine similarity of MERT vectors weighted and global harmonic similarity (mean Chroma profile), dynamic setting with a sliding cursor.
+4. F**ast indexation (`FAISS`) & Temporal Fusion** : Search of the close neighbors and fusion of the close segments  or overlapping in identical theme. 
+5. **Musicological Agent RAG (`SentenceTransformers` + `Ollama`)** : Searching in musicological local notices (PDF/TXT) to genrate a context analysis (harmony, orchestration, phrase, citations) with a local LLM (`mistral`).
+6. K**nowledge Graph (`NetworkX` / `Neo4j`)** : Export of relations between composers and works or similar themes by Cypher script or direct injection in Neo4j.
 
 ---
 
-## Installation et Lancement
+## Project Structure
 
-### Prérequis
+* `app_v9c_eng.py` : Interactive user interface using Streamlit (filter by composer, setting of the threshold and hybrid weight, audio play of matching sequences, grouped export, RAG and Neo4j).
+* `moteur_rag_v9c.py` : Inference motor MERT, blanchiment global SVD whitening, FAISS search and RAG Ollama agent.
+* `cache_v8.py` : Management of the incremental database SQLite keeping the harmonic profils and MERT embeddings.
+* `analyse_mp3_backend_v8.py` : Tool for audio extraction, sample splitting MP3 (`ffmpeg`) and Neo4j graph generation.
+* `export_db.py` : Tool allowing to export a anonym version of the SQLite for public sharing.
+
+---
+
+## Installation and execution
+
+### Global tools
 * Python 3.12
-* `ffmpeg` installé sur le système (pour le découpage et l'écoute des extraits)
-* [Ollama](https://ollama.com/) installé en local avec le modèle `mistral` (`ollama pull mistral`)
+* `ffmpeg` installed for the splitting and listening of the short samples 
+* [Ollama](https://ollama.com/) locally installed `mistral`  model (`ollama pull mistral`)
 
 ### Dépendances Python
 ```bash
 pip install streamlit pandas numpy scipy librosa soundfile torch transformers faiss-cpu sentence-transformers pypdf networkx requests neo4j
 ```
 
-### Démarrage with main.py
+###  Startup with the command main.sh
 ```bash
 export KMP_DUPLICATE_LIB_OK=TRUE
 export OMP_NUM_THREADS=1
@@ -50,8 +50,8 @@ streamlit run app_v9.py
 
 ---
 
-## Aspects Légaux, Droits d'Interprétation et Attribution
+##  Legal aspects, interpretation rights and attribution 
 
-* **Absence de fichiers MP3 dans ce dépôt** : Bien que les compositions musicales analysées (Bach, Mozart, Beethoven, Chopin, Wagner, Monteverdi, Palestrina, Vivaldi) appartiennent au domaine public, **les enregistrements audio sont protégés par des droits voisins (droits des artistes-interprètes et des producteurs de phonogrammes)**. Par respect pour ces droits d'interprétation, aucun fichier MP3 n'est fourni avec ce code.
-* **Reproductibilité via Embeddings** : Seuls le code source et les vecteurs mathématiques abstraits (embeddings pré-calculés et anonymisés via `export_kaggle_db.py`) peuvent être partagés publiquement. Pour analyser vos propres fichiers audio, placez vos MP3 dans une arborescence `./mp3_dir_v3/<Compositeur>/<Oeuvre>/<Morceau>.mp3`.
-* **Attribution** : Code développé en collaboration entre l'auteur du projet et **Google gemini AI**.
+* **No MP3 files in this repository***** : Even if the classical works are in the public domain , the audio recording are protected by rights**s (musicians and productor of the discs)*. To respect these rights, no MP3 files are supplied. 
+* **Reproductiion with Embeddings** : Only the source code and the mathematical abstracts vectors (pre-computed embeddings and anonymised by `export_kaggle_db.py`) can be publically shared. To analyze your own audio files, load your MP3 in the folder hierarchy `./mp3_dir_v3/<Composer>/<Work>/<Sub-Title>.mp3`.
+* **Attribution** : The developped code in collaboration of the project owner and **Google gemini AI**.
