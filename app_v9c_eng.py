@@ -2,6 +2,7 @@ import os
 import base64
 import streamlit as st
 import pandas as pd
+import time
 # internal libs
 from cache_v8 import MusicologyCacheV8
 from moteur_rag_v9c import MusicTransformerEngine, MusicologyRAGAgent
@@ -58,8 +59,7 @@ if rows:
     chosen_composers = st.multiselect(
         "Composers selection :",
         options=all_composers,
- # TB 261206       default=all_composers
-        default=[]
+        default=all_composers
     )
     df_filtered = df_c[df_c["composer"].isin(chosen_composers)].copy()
     df_filtered.insert(0, "Compare", True)
