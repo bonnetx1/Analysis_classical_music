@@ -29,7 +29,7 @@ st.title("AI analysis of classic music v9c ")
 with st.sidebar:
     st.header("1. Folders & Cache V9c")
     root_dir = st.text_input("MP3 root folder ", value="./mp3_dir_v3")
-    db_path = st.text_input("Base SQLite V9", value="musicology_cache_9.db")
+    db_path = st.text_input("Base SQLite V9", value="musicologie_cache_9.db")
     docs_dir = st.text_input("Notice folder (PDF/TXT)", value="./notices_musicologiques")
     export_dir = st.text_input("Export folder for MP3 samples ", value="./extraits_themes_v9")
     
