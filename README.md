@@ -8,12 +8,12 @@ This project has been designed and developped in collaboration between the githu
 
 ##  Technical Architecture
 
-1. D**eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
+1. **D****eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
 2. **SVD Global Whitening** : Centering and whitening by decomposition in singular values  (SVD, projection on 64 main items) computed on the full set of the corpus SQLite in order to reduct the anisotrpy of the embeddings and to remove the false positives.
 3. **Score Hybrid Harmonic (MERT + Chroma)** : Weighted combination between the cosine similarity of MERT vectors weighted and global harmonic similarity (mean Chroma profile), dynamic setting with a sliding cursor.
-4. F**ast indexation (`FAISS`) & Temporal Fusion** : Search of the close neighbors and fusion of the close segments  or overlapping in identical theme. 
+4. **F****ast indexation (`FAISS`) & Temporal Fusion** : Search of the close neighbors and fusion of the close segments  or overlapping in identical theme. 
 5. **Musicological Agent RAG (`SentenceTransformers` + `Ollama`)** : Searching in musicological local notices (PDF/TXT) to genrate a context analysis (harmony, orchestration, phrase, citations) with a local LLM (`mistral`).
-6. K**nowledge Graph (`NetworkX` / `Neo4j`)** : Export of relations between composers and works or similar themes by Cypher script or direct injection in Neo4j.
+6. K**nowledge Graph (`NetworkX`)** : The graph shows the  relations between composers and works or similar themes.
 
 ---
 
@@ -77,8 +77,9 @@ In the composer selection:
 -Select your composer: ex. Bach
 -Select an othe composer: ex. Vivaldi
 
-For each composer select in the table, the works you want to analize
+For each composer select in the table, the works you want to analyze
 ```
+<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/init.png" alt="description" /></p>
 
 ### **Outputs**
 ```bash
@@ -90,7 +91,7 @@ You will to adjust the size of the columns to see the full line, if you have lon
 By selecting a line in the match tables, you will select the two coupled works, and you can audio play them with the 2 players below.
 It is as well possible to save all the matches in the directory ./extraits_themes_v9
 ```
-
+<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/results.png" alt="description" /></p>
 ### Graph output
 ```bash
 On top of the result table, there is a button to display the knowledge graph of the relations between the works represented by nodes and the relations by edges.
