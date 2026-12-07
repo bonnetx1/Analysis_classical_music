@@ -97,8 +97,8 @@ On top of the result table, there is a button to display the knowledge graph of 
 You can move the graph with your mouse and left button, zoom with the mouse wheel.
 You can as well move the nodes with mouse left click and move. When you pass over an edge it displays the parameters of the relation. You can save the graph under html format by click on right button and selecting Save window under HTML format.
 
-![description](images/graph.png)
-```
+<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/main/images/image.png" alt="description" /></p>
+
 ---
 
 ##  Legal aspects, interpretation rights and attribution 
