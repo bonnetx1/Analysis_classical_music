@@ -99,7 +99,7 @@ You can as well move the nodes with mouse left click and move. When you pass ove
 
 ```
 ---
-<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/main/images/image.png" alt="description" /></p>
+<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/graph.png" alt="description" /></p>
 
 ##  Legal aspects, interpretation rights and attribution 
 
