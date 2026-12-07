@@ -96,12 +96,10 @@ It is as well possible to save all the matches in the directory ./extraits_theme
 On top of the result table, there is a button to display the knowledge graph of the relations between the works represented by nodes and the relations by edges.
 You can move the graph with your mouse and left button, zoom with the mouse wheel.
 You can as well move the nodes with mouse left click and move. When you pass over an edge it displays the parameters of the relation. You can save the graph under html format by click on right button and selecting Save window under HTML format.
-
-graph.png
-
-![alt text](https://github.com/bonnetx1/Analysis_classical_music/main/init.png?raw=True)
 ```
----
+![description](https://github.com/bonnetx1/Analysis_classical_music/main/graph.png?raw=True)
+
+-------------------------------------------------------------------------------
 
 ##  Legal aspects, interpretation rights and attribution 
 
