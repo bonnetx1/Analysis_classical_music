@@ -8,10 +8,10 @@ This project has been designed and developped in collaboration between the githu
 
 ##  Technical Architecture
 
-1. **D****eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
+1. D**eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
 2. **SVD Global Whitening** : Centering and whitening by decomposition in singular values  (SVD, projection on 64 main items) computed on the full set of the corpus SQLite in order to reduct the anisotrpy of the embeddings and to remove the false positives.
 3. **Score Hybrid Harmonic (MERT + Chroma)** : Weighted combination between the cosine similarity of MERT vectors weighted and global harmonic similarity (mean Chroma profile), dynamic setting with a sliding cursor.
-4. **F****ast indexation (`FAISS`) & Temporal Fusion** : Search of the close neighbors and fusion of the close segments  or overlapping in identical theme. 
+4. F**ast indexation (`FAISS`) & Temporal Fusion** : Search of the close neighbors and fusion of the close segments  or overlapping in identical theme. 
 5. **Musicological Agent RAG (`SentenceTransformers` + `Ollama`)** : Searching in musicological local notices (PDF/TXT) to genrate a context analysis (harmony, orchestration, phrase, citations) with a local LLM (`mistral`).
 6. K**nowledge Graph (`NetworkX`)** : The graph shows the  relations between composers and works or similar themes.
 
@@ -34,11 +34,12 @@ This project has been designed and developped in collaboration between the githu
 * `ffmpeg` installed for the splitting and listening of the short samples 
 * [Ollama](https://ollama.com/) locally installed `mistral`  model (`ollama pull mistral`)
 
-Load your MP3 files
 
 ###  Python libraries
 ```bash
-pip install streamlit pandas numpy scipy librosa soundfile torch transformers faiss-cpu sentence-transformers pypdf networkx requests neo4j
+The libraries to load in the virtual environment are summarized in the requirements.txt
+
+pip install streamlit pandas numpy scipy librosa soundfile torch transformers faiss-cpu sentence-transformers pypdf networkx requests pyvis
 ```
 
 ###  MP3 Audio files installation
@@ -109,5 +110,5 @@ You can as well move the nodes with mouse left click and move. When you pass ove
 ##  Legal aspects, interpretation rights and attribution 
 
 * **No MP3 files in this repository***** : Even if the classical works are in the public domain , the audio recording are protected by rights**s (musicians and productor of the discs)*. To respect these rights, no MP3 files are supplied. 
-* **Reproductiion with Embeddings** : Only the source code and the mathematical abstracts vectors (pre-computed embeddings and anonymised by `export_kaggle_db.py`) can be publically shared. To analyze your own audio files, load your MP3 in the folder hierarchy `./mp3_dir_v3/<Composer>/<Work>/<Sub-Title>.mp3`.
+* **Reproduction with Embeddings** : Only the source code and the mathematical abstracts vectors (pre-computed embeddings and anonymised by `export_kaggle_db.py`) can be publically shared. To analyze your own audio files, load your MP3 in the folder hierarchy `./mp3_dir_v3/<Composer>/<Work>/<Sub-Title>.mp3`.
 * **Attribution** : The developped code in collaboration of the project owner and **Google gemini AI**.
