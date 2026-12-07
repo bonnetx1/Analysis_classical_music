@@ -79,6 +79,7 @@ In the composer selection:
 
 For each composer select in the table, the works you want to analyze
 ```
+
 <p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/init.png" alt="description" /></p>
 
 ### **Outputs**
@@ -91,7 +92,9 @@ You will to adjust the size of the columns to see the full line, if you have lon
 By selecting a line in the match tables, you will select the two coupled works, and you can audio play them with the 2 players below.
 It is as well possible to save all the matches in the directory ./extraits_themes_v9
 ```
+
 <p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/results.png" alt="description" /></p>
+
 ### Graph output
 ```bash
 On top of the result table, there is a button to display the knowledge graph of the relations between the works represented by nodes and the relations by edges.
@@ -100,8 +103,8 @@ You can as well move the nodes with mouse left click and move. When you pass ove
 
 ```
 ---
-<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/graph.png" alt="description" /></p>
 
+<p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/graph.png" alt="description" /></p>
 ##  Legal aspects, interpretation rights and attribution 
 
 * **No MP3 files in this repository***** : Even if the classical works are in the public domain , the audio recording are protected by rights**s (musicians and productor of the discs)*. To respect these rights, no MP3 files are supplied. 
