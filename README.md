@@ -91,6 +91,14 @@ By selecting a line in the match tables, you will select the two coupled works, 
 It is as well possible to save all the matches in the directory ./extraits_themes_v9
 ```
 
+### Graph output
+```bash
+On top of the result table, there is a button to display the knowledge graph of the relations between the works represented by nodes and the relations by edges.
+You can move the graph with your mouse and left button, zoom with the mouse wheel.
+You can as well move the nodes with mouse left click and move. When you pass over an edge it displays the parameters of the relation. You can save the graph under html format by click on right button and selecting Save window under HTML format.
+
+![alt text](https://github.com/bonnetx1/Analysis_classical_music/init.png?raw=True)
+```
 ---
 
 ##  Legal aspects, interpretation rights and attribution 
