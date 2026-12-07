@@ -88,8 +88,8 @@ For each composer select in the table, the works you want to analyze
 -The number of matches
 -The list of matches in decreasing order of the score
 
-You will to adjust the size of the columns to see the full line, if you have long names.
-By selecting a line in the match tables, you will select the two coupled works, and you can audio play them with the 2 players below.
+You can adjust the size of the columns (like on Excel) to see the full line, if you have long names.
+By selecting a line in the match tables, you will select the two coupled of works, and you can listen to the segments with the 2 players below the table.
 It is as well possible to save all the matches in the directory ./extraits_themes_v9
 ```
 
@@ -105,6 +105,7 @@ You can as well move the nodes with mouse left click and move. When you pass ove
 ---
 
 <p align="center"><img width="700" src="https://github.com/bonnetx1/Analysis_classical_music/blob/main/images/graph.png" alt="description" /></p>
+
 ##  Legal aspects, interpretation rights and attribution 
 
 * **No MP3 files in this repository***** : Even if the classical works are in the public domain , the audio recording are protected by rights**s (musicians and productor of the discs)*. To respect these rights, no MP3 files are supplied. 
