@@ -1,11 +1,12 @@
-# AI Musicology v9c — Comparative Analysis of classical music works with audio Transformers (MERT) & RAG
+# AI Musicology v9c — Comparative Analysis of classical music works with audio Transformers (MERT) & RAG optimized for MAC M5.
 
-A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmoniies and orchestral structures between music works of the same composer or between different composers.
+A**I Musicology v9c** is an application of musicology analysis assisted by AI which allows to detect musical links  (themes, styles, harmonies and orchestral structures between music works of the same composer or between different composers.
 
 This project has been designed and developped in collaboration between the github user and **Google AI (Gemini)**.
 
 ---
-
+##  Platform
+This program has been optmized to run on a MCBook M5 Apple Silicon with GPU/NPU. It could be adapted to run on CUDA.     
 ##  Technical Architecture
 
 1. D**eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
