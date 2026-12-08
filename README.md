@@ -6,7 +6,7 @@ This project has been designed and developped in collaboration between the githu
 
 ---
 ##  Platform
-This program has been optmized to run on a MCBook M5 Apple Silicon with GPU/NPU. It could be adapted to run on CUDA.     
+This program has been optmized to run on a MACBook M5 Apple Silicon with GPU/NPU. It could be adapted to run on CUDA.     
 ##  Technical Architecture
 
 1. D**eep audio encoding (`m-a-p/MERT-v1-95M` / `330M`)** : Slicing of the works in sliding windows of 12 sec. (steps of 6 sec.) and extraction of items with audio pretrained transformers.
